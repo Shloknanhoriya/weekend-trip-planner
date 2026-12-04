@@ -1,0 +1,10 @@
+/* Scoped adjustments for backend results; use the team’s existing card styles. */
+.results-container .dest-img-box .rating-badge { inset: 14px 14px auto auto; width: max-content; height: auto; }
+.results-container .dest-recommendation-card { min-width: 0; }
+.results-container .dest-title-row { flex-wrap: wrap; gap: 8px; }
+.results-container .result-detail { margin: 8px 0; overflow-wrap: anywhere; }
+.results-container .result-detail summary { cursor: pointer; font-weight: 600; }
+.results-container .result-detail pre { white-space: pre-wrap; }
+.results-container .optimized-blocks { display: grid; }
+.results-container .optimized-blocks .day-act-chip { flex-wrap: wrap; width: 100%; }
+.results-container .optimized-blocks .day-act-chip small { margin-inline-start: auto; }

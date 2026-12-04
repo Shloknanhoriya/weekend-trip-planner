@@ -15,17 +15,8 @@ import {
   ArrowRight,
   X
 } from "lucide-react";
-import "./ExploreDestinations.css";
-
-const DESTINATION_IMAGES = {
-  "Dharamshala": "https://images.unsplash.com/photo-1597074866923-dc0589150358?auto=format&fit=crop&w=1000&q=80",
-  "Manali": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1000&q=80",
-  "Rishikesh": "https://images.unsplash.com/photo-1596895111956-bf1cf0599ce5?auto=format&fit=crop&w=1000&q=80",
-  "Dalhousie": "https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1000&q=80",
-  "Kasol": "https://images.unsplash.com/photo-1605649487212-47bdab064df7?auto=format&fit=crop&w=1000&q=80"
-};
-
-const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80";
+import { destinationImages, fallbackDestinationImage } from "../data/destinationImages";
+import IndiaTripMap from "./IndiaTripMap";
 
 const SAMPLE_DESTINATIONS = [
   {
@@ -82,6 +73,17 @@ const SAMPLE_DESTINATIONS = [
     highlight: "Parvati River & Kheerganga Trail",
     activities: ["mountains", "trekking", "peaceful", "nature"],
     description: "A scenic riverside hamlet in Parvati Valley, widely celebrated for pristine mountain air, bohemian riverside cafes, and trails to natural hot springs."
+  },
+  {
+    name: "Shimla",
+    state: "Himachal Pradesh",
+    latitude: 31.1048,
+    longitude: 77.1734,
+    travel_hours: 9,
+    rating: 4.5,
+    highlight: "Pine Walks & The Ridge",
+    activities: ["mountains", "peaceful", "nature", "trekking"],
+    description: "A hillside capital of cedar lanes, colonial-era landmarks, and far-reaching Himalayan views."
   }
 ];
 
@@ -106,11 +108,15 @@ function ExploreDestinations({ onSelectDestination, onPlanForDestination, onPlan
       el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
+  const scrollToMap = () => {
+    const map = document.getElementById("explore-map-section");
+    if (map) map.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <div className="explore-container">
       {/* ── 1. TRAVEL HERO SECTION ── */}
-      <section className="explore-hero animate-fade-in" aria-label="Explore Destinations Hero">
+      <section className="explore-hero animate-fade-in reveal-on-scroll" aria-label="Explore Destinations Hero">
         <div className="explore-hero-backdrop">
           <div className="hero-gradient-orb orb-1"></div>
           <div className="hero-gradient-orb orb-2"></div>
@@ -120,16 +126,15 @@ function ExploreDestinations({ onSelectDestination, onPlanForDestination, onPlan
           <div className="explore-hero-text">
             <div className="explore-hero-badge">
               <Sparkles size={14} className="sparkle-icon" aria-hidden="true" />
-              <span>Handpicked Weekend Escapes • 4–7 Hrs Away</span>
+              <span>Field notes / Northern India / 4–9 hrs away</span>
             </div>
 
             <h1 className="explore-hero-title">
-              Find Your Next Weekend <span className="highlight-gradient">Sanctuary</span>
+              Find your<br /><span className="highlight-gradient">altitude.</span>
             </h1>
 
             <p className="explore-hero-subtitle">
-              Browse verified hill stations, alpine valleys, and adventure getaways optimized for short breaks.
-              Every destination is evaluated with real-time weather forecasts, travel hours, and transparent budgets.
+              Six ways into the mountains. Choose a place on the map, find the pace that fits, and leave the logistics to your route plan.
             </p>
 
             {/* Clear "Plan My Weekend" Primary CTA + Filter Secondary CTA */}
@@ -140,17 +145,17 @@ function ExploreDestinations({ onSelectDestination, onPlanForDestination, onPlan
                 aria-label="Plan My Weekend using AI Trip Planner"
               >
                 <Compass size={18} aria-hidden="true" />
-                <span>Plan My Weekend</span>
+                <span>Build a route</span>
                 <ArrowRight size={17} aria-hidden="true" />
               </button>
 
               <button
                 className="btn-hero-filter"
-                onClick={scrollToFilters}
-                aria-label="Filter and browse destinations"
+                onClick={scrollToMap}
+                aria-label="Jump to the interactive destination map"
               >
                 <SlidersHorizontal size={17} aria-hidden="true" />
-                <span>Browse Destinations</span>
+                <span>Explore the map</span>
               </button>
             </div>
 
@@ -158,11 +163,11 @@ function ExploreDestinations({ onSelectDestination, onPlanForDestination, onPlan
             <div className="explore-hero-stats">
               <div className="hero-stat-item">
                 <Mountain size={16} className="stat-icon" aria-hidden="true" />
-                <span><strong>5+</strong> Scenic Hill Stations</span>
+                <span><strong>6</strong> Scenic Hill Stations</span>
               </div>
               <div className="hero-stat-item">
                 <Clock size={16} className="stat-icon" aria-hidden="true" />
-                <span><strong>≤ 7 hrs</strong> Travel Time</span>
+                <span><strong>≤ 9 hrs</strong> Travel Time</span>
               </div>
               <div className="hero-stat-item">
                 <Sun size={16} className="stat-icon" aria-hidden="true" />
@@ -179,12 +184,14 @@ function ExploreDestinations({ onSelectDestination, onPlanForDestination, onPlan
           <div className="explore-hero-visual" aria-hidden="true">
             <div className="hero-visual-card main-card">
               <img
-                src={DESTINATION_IMAGES["Manali"]}
+                src={destinationImages.Manali}
                 alt="Manali landscape"
+                width="640"
+                height="460"
                 loading="eager"
                 onError={(e) => {
                   e.currentTarget.onerror = null;
-                  e.currentTarget.src = FALLBACK_IMAGE;
+                  e.currentTarget.src = fallbackDestinationImage;
                 }}
               />
               <div className="visual-card-content">
@@ -205,7 +212,9 @@ function ExploreDestinations({ onSelectDestination, onPlanForDestination, onPlan
         </div>
       </section>
 
-      {/* ── 2. FILTER & SEARCH SECTION ── */}
+      <div className="explore-atlas-layout">
+        <div className="explore-catalogue">
+      {/* ── SEARCH, FILTERS & DESTINATION INDEX ── */}
       <section
         id="explore-controls-section"
         className="explore-controls-section"
@@ -213,7 +222,7 @@ function ExploreDestinations({ onSelectDestination, onPlanForDestination, onPlan
       >
         <div className="controls-header">
           <div>
-            <h2 className="controls-heading">Explore Curated Destinations</h2>
+            <h2 className="controls-heading">Pick a direction.</h2>
             <p className="controls-subheading">
               Filter by travel vibe or search directly by city, state, or activity tag.
             </p>
@@ -229,7 +238,9 @@ function ExploreDestinations({ onSelectDestination, onPlanForDestination, onPlan
             <Search size={18} className="search-icon" aria-hidden="true" />
             <input
               type="text"
-              placeholder="Search by destination, state, or activity (e.g. trekking)..."
+              name="destination-search"
+              autoComplete="off"
+              placeholder="Search by place, region, or activity…"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               aria-label="Search destinations by name, state, or activity"
@@ -261,7 +272,7 @@ function ExploreDestinations({ onSelectDestination, onPlanForDestination, onPlan
         </div>
       </section>
 
-      {/* ── 3. DESTINATIONS GRID / EMPTY STATE ── */}
+      {/* Destination index and empty state */}
       {filteredDestinations.length === 0 ? (
         <div className="explore-empty-state animate-fade-in" role="status">
           <div className="empty-icon-wrap">
@@ -285,12 +296,12 @@ function ExploreDestinations({ onSelectDestination, onPlanForDestination, onPlan
       ) : (
         <div className="explore-grid" role="list">
           {filteredDestinations.map((dest) => {
-            const imgUrl = DESTINATION_IMAGES[dest.name] || FALLBACK_IMAGE;
+            const imgUrl = destinationImages[dest.name] || fallbackDestinationImage;
 
             return (
               <article
                 key={dest.name}
-                className="destination-card animate-fade-in"
+              className="destination-card animate-fade-in reveal-on-scroll"
                 role="listitem"
               >
                 {/* Image Container with Consistent 16:10 Aspect Ratio & Graceful Fallback */}
@@ -298,14 +309,14 @@ function ExploreDestinations({ onSelectDestination, onPlanForDestination, onPlan
                   <img
                     src={imgUrl}
                     alt={`Scenic landscape view of ${dest.name}, ${dest.state}`}
+                    width="720"
+                    height="540"
                     loading="lazy"
                     onError={(e) => {
                       e.currentTarget.onerror = null;
-                      e.currentTarget.src = FALLBACK_IMAGE;
+                      e.currentTarget.src = fallbackDestinationImage;
                     }}
                   />
-                  <div className="image-shimmer-bg" aria-hidden="true"></div>
-
                   {/* Top Badges */}
                   <div className="card-overlay-badge rating-badge">
                     <Star size={13} fill="#F59E0B" color="#F59E0B" aria-hidden="true" />
@@ -368,6 +379,12 @@ function ExploreDestinations({ onSelectDestination, onPlanForDestination, onPlan
           })}
         </div>
       )}
+        </div>
+        <aside className="explore-map-column" id="explore-map-section" aria-label="Destination map">
+          <div className="explore-map-heading"><span>FIELD ATLAS / 06 PLACES</span><h2>Make the map<br />your starting point.</h2><p>Pan the northern hills. Each pin is a possible version of your weekend.</p></div>
+          <IndiaTripMap onExplore={scrollToFilters} />
+        </aside>
+      </div>
     </div>
   );
 }

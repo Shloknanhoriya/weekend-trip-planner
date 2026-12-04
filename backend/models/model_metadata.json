@@ -1,0 +1,640 @@
+{
+  "model_type": "HistGradientBoosting",
+  "feature_names": [
+    "user_act_mountains",
+    "user_act_peaceful",
+    "user_act_trekking",
+    "user_act_nature",
+    "user_act_spiritual",
+    "user_act_adventure",
+    "user_act_snow",
+    "user_act_water_sports",
+    "user_act_wildlife",
+    "user_act_safari",
+    "user_act_photography",
+    "user_act_colonial",
+    "user_act_shopping",
+    "user_act_waterfalls",
+    "user_act_lakes",
+    "user_act_boating",
+    "user_act_camping",
+    "user_act_cafe_culture",
+    "user_act_temples",
+    "user_act_gurudwara",
+    "user_act_river",
+    "user_act_history",
+    "user_act_culture",
+    "user_act_tea_gardens",
+    "user_act_paragliding",
+    "user_act_skiing",
+    "user_act_cable_car",
+    "user_act_hot_springs",
+    "user_act_glacier",
+    "user_act_pilgrimage",
+    "user_act_village_life",
+    "user_act_apple_orchards",
+    "user_act_bird_watching",
+    "user_act_heritage",
+    "user_act_trade",
+    "user_act_trout_fishing",
+    "user_act_homestays",
+    "user_act_ancient_democracy",
+    "user_act_monasteries",
+    "user_act_border",
+    "user_act_confluence",
+    "user_act_ghats",
+    "user_act_ganga_aarti",
+    "user_act_education",
+    "user_act_food",
+    "user_act_caves",
+    "user_act_palace",
+    "user_act_ecology",
+    "user_act_rafting",
+    "user_budget_ppd",
+    "user_days",
+    "user_people",
+    "user_group_solo",
+    "user_group_couple",
+    "user_group_friends",
+    "user_group_family",
+    "user_max_hours",
+    "user_season_spring",
+    "user_season_summer",
+    "user_season_autumn",
+    "user_season_winter",
+    "user_origin_placeholder",
+    "dest_act_mountains",
+    "dest_act_peaceful",
+    "dest_act_trekking",
+    "dest_act_nature",
+    "dest_act_spiritual",
+    "dest_act_adventure",
+    "dest_act_snow",
+    "dest_act_water_sports",
+    "dest_act_wildlife",
+    "dest_act_safari",
+    "dest_act_photography",
+    "dest_act_colonial",
+    "dest_act_shopping",
+    "dest_act_waterfalls",
+    "dest_act_lakes",
+    "dest_act_boating",
+    "dest_act_camping",
+    "dest_act_cafe_culture",
+    "dest_act_temples",
+    "dest_act_gurudwara",
+    "dest_act_river",
+    "dest_act_history",
+    "dest_act_culture",
+    "dest_act_tea_gardens",
+    "dest_act_paragliding",
+    "dest_act_skiing",
+    "dest_act_cable_car",
+    "dest_act_hot_springs",
+    "dest_act_glacier",
+    "dest_act_pilgrimage",
+    "dest_act_village_life",
+    "dest_act_apple_orchards",
+    "dest_act_bird_watching",
+    "dest_act_heritage",
+    "dest_act_trade",
+    "dest_act_trout_fishing",
+    "dest_act_homestays",
+    "dest_act_ancient_democracy",
+    "dest_act_monasteries",
+    "dest_act_border",
+    "dest_act_confluence",
+    "dest_act_ghats",
+    "dest_act_ganga_aarti",
+    "dest_act_education",
+    "dest_act_food",
+    "dest_act_caves",
+    "dest_act_palace",
+    "dest_act_ecology",
+    "dest_act_rafting",
+    "dest_cat_Hill Station",
+    "dest_cat_Adventure & Spiritual",
+    "dest_cat_Lake District",
+    "dest_cat_Wildlife",
+    "dest_cat_Spiritual",
+    "dest_cat_Nature",
+    "dest_cat_City",
+    "dest_cat_Water Sports",
+    "dest_cat_Ski Resort",
+    "dest_cat_National Park",
+    "dest_cat_Cold Desert",
+    "dest_cat_Valley",
+    "dest_cat_Village",
+    "dest_cat_Trek",
+    "dest_cat_Town",
+    "dest_rating",
+    "dest_cost_budget",
+    "dest_cost_mid",
+    "dest_cost_premium",
+    "dest_group_solo",
+    "dest_group_couple",
+    "dest_group_friends",
+    "dest_group_family",
+    "dest_season_spring",
+    "dest_season_summer",
+    "dest_season_autumn",
+    "dest_season_winter",
+    "dest_altitude",
+    "dest_popular",
+    "dest_hotel_cost",
+    "dest_food_cost",
+    "dest_activity_cost",
+    "interact_interest_cosine",
+    "interact_interest_match",
+    "interact_budget_align",
+    "interact_group_compat",
+    "interact_season_compat",
+    "interact_travel_ratio",
+    "interact_cost_ratio"
+  ],
+  "feature_dim": 150,
+  "training_timestamp": "2026-12-01T18:29:27.404327",
+  "random_seed": 42,
+  "generation_metadata": {
+    "n_profiles": 1187,
+    "n_samples_total": 27318,
+    "feature_dim": 150,
+    "label_formula": "0.30*interest + 0.25*budget + 0.15*group + 0.15*season + 0.15*travel + noise",
+    "random_seed": 42,
+    "splits": {
+      "train": 21614,
+      "val": 2573,
+      "test": 3131
+    }
+  },
+  "validation_metrics": {
+    "mae": 0.018517471594524614,
+    "rmse": 0.023450102600534484,
+    "r2": 0.9637069032664043,
+    "ndcg@5": 0.9944783149723315,
+    "ndcg@3": 0.9932720634059964,
+    "precision@3": 0.48870056497175146,
+    "note": "Synthetic-data evaluation metric (weak labels)"
+  },
+  "test_metrics": {
+    "mae": 0.01940161138273363,
+    "rmse": 0.025632464787870356,
+    "r2": 0.9574504689288563,
+    "ndcg@5": 0.9932376709246616,
+    "ndcg@3": 0.9917472314596196,
+    "precision@3": 0.5388888888888889,
+    "note": "Synthetic-data evaluation metric (weak labels)"
+  },
+  "all_model_results": {
+    "Linear Regression": {
+      "val": {
+        "mae": 0.04327021911740303,
+        "rmse": 0.05418753712866236,
+        "r2": 0.8062090873718262,
+        "ndcg@5": 0.9755890545849025,
+        "ndcg@3": 0.9730741848617948,
+        "precision@3": 0.4548022598870056,
+        "note": "Synthetic-data evaluation metric (weak labels)"
+      },
+      "test": {
+        "mae": 0.04305634647607803,
+        "rmse": 0.05455121019347047,
+        "r2": 0.8072817921638489,
+        "ndcg@5": 0.9794865181258045,
+        "ndcg@3": 0.9771397499264618,
+        "precision@3": 0.5138888888888888,
+        "note": "Synthetic-data evaluation metric (weak labels)"
+      }
+    },
+    "Random Forest": {
+      "val": {
+        "mae": 0.027396201689678545,
+        "rmse": 0.03744179259120668,
+        "r2": 0.9074774064565255,
+        "ndcg@5": 0.9875926768001957,
+        "ndcg@3": 0.9842679285593843,
+        "precision@3": 0.4830508474576271,
+        "note": "Synthetic-data evaluation metric (weak labels)"
+      },
+      "test": {
+        "mae": 0.027962251058429158,
+        "rmse": 0.03835920061709741,
+        "r2": 0.9047087254937582,
+        "ndcg@5": 0.9851637161051372,
+        "ndcg@3": 0.9819302273170434,
+        "precision@3": 0.5111111111111112,
+        "note": "Synthetic-data evaluation metric (weak labels)"
+      }
+    },
+    "HistGradientBoosting": {
+      "val": {
+        "mae": 0.018517471594524614,
+        "rmse": 0.023450102600534484,
+        "r2": 0.9637069032664043,
+        "ndcg@5": 0.9944783149723315,
+        "ndcg@3": 0.9932720634059964,
+        "precision@3": 0.48870056497175146,
+        "note": "Synthetic-data evaluation metric (weak labels)"
+      },
+      "test": {
+        "mae": 0.01940161138273363,
+        "rmse": 0.025632464787870356,
+        "r2": 0.9574504689288563,
+        "ndcg@5": 0.9932376709246616,
+        "ndcg@3": 0.9917472314596196,
+        "precision@3": 0.5388888888888889,
+        "note": "Synthetic-data evaluation metric (weak labels)"
+      }
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "interact_cost_ratio",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_group_family",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_group_couple",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_group_solo",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_people",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_days",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_budget_ppd",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_act_rafting",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_act_ecology",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_act_palace",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_act_caves",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_act_food",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_act_education",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_act_ganga_aarti",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_act_ghats",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_act_confluence",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_act_border",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_group_friends",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_max_hours",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_act_ancient_democracy",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_season_spring",
+      "importance": 0.0
+    },
+    {
+      "feature": "dest_act_photography",
+      "importance": 0.0
+    },
+    {
+      "feature": "dest_act_safari",
+      "importance": 0.0
+    },
+    {
+      "feature": "dest_act_wildlife",
+      "importance": 0.0
+    },
+    {
+      "feature": "dest_act_water_sports",
+      "importance": 0.0
+    },
+    {
+      "feature": "dest_act_snow",
+      "importance": 0.0
+    },
+    {
+      "feature": "dest_act_adventure",
+      "importance": 0.0
+    },
+    {
+      "feature": "dest_act_spiritual",
+      "importance": 0.0
+    },
+    {
+      "feature": "dest_act_nature",
+      "importance": 0.0
+    },
+    {
+      "feature": "dest_act_trekking",
+      "importance": 0.0
+    },
+    {
+      "feature": "dest_act_peaceful",
+      "importance": 0.0
+    },
+    {
+      "feature": "dest_act_mountains",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_origin_placeholder",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_season_winter",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_season_autumn",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_season_summer",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_act_monasteries",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_act_homestays",
+      "importance": 0.0
+    },
+    {
+      "feature": "interact_travel_ratio",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_act_cafe_culture",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_act_boating",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_act_lakes",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_act_waterfalls",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_act_shopping",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_act_colonial",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_act_photography",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_act_safari",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_act_wildlife",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_act_water_sports",
+      "importance": 0.0
+    },
+    {
+      "feature": "user_act_snow",
+      "importance": 0.0
+    }
+  ],
+  "permutation_importance": [
+    {
+      "feature": "interact_cost_ratio",
+      "importance_mean": 0.754777644637285,
+      "importance_std": 0.0101690794855821
+    },
+    {
+      "feature": "interact_interest_cosine",
+      "importance_mean": 0.7510864306395305,
+      "importance_std": 0.014146250851922528
+    },
+    {
+      "feature": "user_season_winter",
+      "importance_mean": 0.10849966007105519,
+      "importance_std": 0.004351596573315327
+    },
+    {
+      "feature": "user_group_friends",
+      "importance_mean": 0.08935588984911039,
+      "importance_std": 0.003848178780092353
+    },
+    {
+      "feature": "interact_travel_ratio",
+      "importance_mean": 0.08029016165136083,
+      "importance_std": 0.0021328917638160053
+    },
+    {
+      "feature": "dest_season_winter",
+      "importance_mean": 0.07599512428191302,
+      "importance_std": 0.002002811197938129
+    },
+    {
+      "feature": "user_people",
+      "importance_mean": 0.07018568710060774,
+      "importance_std": 0.0013542284527010959
+    },
+    {
+      "feature": "dest_group_friends",
+      "importance_mean": 0.05229341048416849,
+      "importance_std": 0.0021500966657501813
+    },
+    {
+      "feature": "interact_interest_match",
+      "importance_mean": 0.04915825468447134,
+      "importance_std": 0.0017233338139903498
+    },
+    {
+      "feature": "dest_group_solo",
+      "importance_mean": 0.04178990283194166,
+      "importance_std": 0.0020649579328055087
+    },
+    {
+      "feature": "dest_group_family",
+      "importance_mean": 0.03320756360848148,
+      "importance_std": 0.0016280530191178956
+    },
+    {
+      "feature": "dest_season_spring",
+      "importance_mean": 0.01719127072639113,
+      "importance_std": 0.000699415633022167
+    },
+    {
+      "feature": "user_season_spring",
+      "importance_mean": 0.01532539856945252,
+      "importance_std": 0.0012486527979002078
+    },
+    {
+      "feature": "user_season_summer",
+      "importance_mean": 0.006254535424767527,
+      "importance_std": 0.0007021012733274052
+    },
+    {
+      "feature": "dest_season_summer",
+      "importance_mean": 0.005003218620562433,
+      "importance_std": 0.000439516579430056
+    },
+    {
+      "feature": "interact_group_compat",
+      "importance_mean": 0.00495867401575002,
+      "importance_std": 0.00034953740053145845
+    },
+    {
+      "feature": "dest_season_autumn",
+      "importance_mean": 0.0027889415071472466,
+      "importance_std": 0.0003548048177738519
+    },
+    {
+      "feature": "user_season_autumn",
+      "importance_mean": 0.0023113040854218837,
+      "importance_std": 0.00040243307511882175
+    },
+    {
+      "feature": "dest_cat_Nature",
+      "importance_mean": 0.001715369659883903,
+      "importance_std": 0.00028652332041054056
+    },
+    {
+      "feature": "user_group_couple",
+      "importance_mean": 0.0015257792612830001,
+      "importance_std": 0.0002826540067833487
+    },
+    {
+      "feature": "user_group_family",
+      "importance_mean": 0.0015148290849849922,
+      "importance_std": 0.00016658601776695144
+    },
+    {
+      "feature": "dest_activity_cost",
+      "importance_mean": 0.0006450308855513786,
+      "importance_std": 0.0001277926981294127
+    },
+    {
+      "feature": "dest_rating",
+      "importance_mean": 0.0005545875577559145,
+      "importance_std": 8.487747864782733e-05
+    },
+    {
+      "feature": "dest_act_mountains",
+      "importance_mean": 0.0004395345117196192,
+      "importance_std": 9.471919745536205e-05
+    },
+    {
+      "feature": "user_budget_ppd",
+      "importance_mean": 0.00032931316421828114,
+      "importance_std": 0.00012874933769844651
+    },
+    {
+      "feature": "dest_act_cable_car",
+      "importance_mean": 0.0002559308854424569,
+      "importance_std": 8.479200871607154e-05
+    },
+    {
+      "feature": "user_act_rafting",
+      "importance_mean": 0.00020401299778712855,
+      "importance_std": 9.447877795444015e-05
+    },
+    {
+      "feature": "user_group_solo",
+      "importance_mean": 0.00020399916875066815,
+      "importance_std": 7.221351231581897e-05
+    },
+    {
+      "feature": "dest_act_photography",
+      "importance_mean": 0.0001969591589437658,
+      "importance_std": 4.2041987624083385e-05
+    },
+    {
+      "feature": "dest_cat_Valley",
+      "importance_mean": 0.00019240342452785385,
+      "importance_std": 0.0001011877879128762
+    }
+  ],
+  "model_params": {
+    "categorical_features": "from_dtype",
+    "early_stopping": true,
+    "interaction_cst": null,
+    "l2_regularization": 1.0,
+    "learning_rate": 0.1,
+    "loss": "squared_error",
+    "max_bins": 255,
+    "max_depth": 10,
+    "max_features": 1.0,
+    "max_iter": 300,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 10,
+    "monotonic_cst": null,
+    "n_iter_no_change": 20,
+    "quantile": null,
+    "random_state": 42,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "distance_corrections_applied": true,
+  "distance_corrections_details": {
+    "altitude_thresholds": {
+      "plains_max": 500,
+      "hills_min": 500,
+      "mountains_min": 2500
+    },
+    "min_road_distance_hill_stations": "25-65km for aerial <30km",
+    "blended_speeds": "highway 60km/h + mountain 20-35km/h for >200km",
+    "highway_portion": ">200km trips use highway factor 1.15 for most distance"
+  },
+  "evaluation_note": "All metrics computed on synthetic training data with weak labels. Not validated on real user feedback. NDCG@5, Precision@3, MAE, RMSE, R2 are synthetic-data evaluation metrics.",
+  "data_source": "Synthetic data generated with corrected distance pipeline (altitude thresholds: plains<=500m, hills>500m, mountains>2500m; minimum road distances for hill stations; blended highway/mountain speeds for long trips)"
+}

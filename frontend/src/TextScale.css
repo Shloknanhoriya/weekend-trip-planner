@@ -1,0 +1,55 @@
+/* Slightly larger supporting text and controls throughout the experience. */
+body{font-size:15px}
+.nav-link{font-size:11px}
+.btn-user-auth{font-size:10px}
+.hero-kicker,.planner-kicker,.page-kicker{font-size:10px}
+.home-hero-description{font-size:14px}
+.hero-annotation span{font-size:9px}.hero-annotation strong{font-size:12px}.hero-annotation small{font-size:10px}
+.waypoints-label{font-size:9px}.waypoint-button{font-size:10px}.hero-side-label,.hero-scroll-cue{font-size:9px}
+.home-value strong{font-size:11px}.home-value span{font-size:10px}
+.home-section-heading .eyebrow{font-size:9px}.text-link{font-size:11px}
+.home-map-copy p,.home-empty-trips p{font-size:12px}
+.explore-hero-badge{font-size:11px}.explore-hero-subtitle{font-size:14px}.hero-stat-item{font-size:11px}
+.controls-subheading,.results-count-chip{font-size:11px}
+.search-box input{font-size:12px}.activity-tag{font-size:10px}
+.explore-map-heading>span{font-size:9px}.explore-map-heading p{font-size:11px}
+.explore-grid>.destination-card .state-subtitle{font-size:11px}
+.explore-grid>.destination-card .card-desc{font-size:12px}
+.explore-grid>.destination-card .act-chip{font-size:10px}
+.explore-grid>.destination-card .btn-view-details,.explore-grid>.destination-card .btn-quick-plan{font-size:10px}
+.planner-intro>p:last-child{font-size:13px}.planner-step-copy strong{font-size:12px}.planner-step-copy small{font-size:10px}
+.planner-stage-heading p{font-size:11px}.input-group label,.input-label{font-size:11px}.input-group>small{font-size:10px}
+.input-group input[type=text],.input-group input[type=number],.input-group input[type=date],.auth-input-group input{font-size:13px}
+.preset-chip,.interest-pill,.relation-card{font-size:11px}.slider-value{font-size:11px}
+.planner-summary-line span{font-size:10px}.planner-summary-line strong{font-size:11px}
+.planner-back,.planner-next{font-size:11px}
+.results-header-banner>p{font-size:12px}.btn-save-trip,.btn-share-trip{font-size:10px}
+.rank-badge,.dest-img-box .rating-badge,.dest-state,.travel-hrs-badge,.weather-box{font-size:10px}
+.cost-label,.budget-status-pill{font-size:10px}.cost-item span{font-size:9px}.cost-item strong{font-size:10px}
+.act-label,.act-tag,.day-number-badge,.day-act-chip{font-size:10px}
+.journal-entry-label,.journal-cost small{font-size:9px}.journal-entry-footer>span,.journal-entry-footer button{font-size:10px}
+.journal-empty-copy{font-size:13px}
+.modal-label,.meta-label{font-size:10px}.meta-value{font-size:12px}.modal-description{font-size:12px}
+.activity-item,.btn-modal-cancel,.btn-modal-plan{font-size:10px}
+.auth-header p,.auth-input-group label,.auth-toggle-row{font-size:12px}.btn-auth-submit{font-size:11px}
+.map-title-lockup strong{font-size:12px}.map-title-lockup small,.map-bottom-card small{font-size:10px}.map-bottom-card strong{font-size:11px}
+.footer-links button,.footer-inner p{font-size:10px}
+@media(max-width:560px){
+  .home-hero-description{font-size:12px}.waypoint-button{font-size:9px}
+  .explore-hero-subtitle{font-size:11px}.hero-stat-item{font-size:10px}
+  .controls-subheading,.results-count-chip{font-size:10px}.search-box input{font-size:11px}
+  .explore-map-heading p{font-size:10px}
+  .explore-grid>.destination-card .state-subtitle{font-size:10px}
+  .explore-grid>.destination-card .card-desc{font-size:10px}
+  .explore-grid>.destination-card .act-chip{font-size:9px}
+  .explore-grid>.destination-card .btn-view-details,.explore-grid>.destination-card .btn-quick-plan{font-size:9px}
+  .planner-step-copy strong{font-size:9px}.planner-step-copy small{font-size:8px}
+  .planner-stage-heading p,.input-group>small{font-size:10px}
+  .input-group label,.input-label{font-size:10px}
+  .input-group input[type=text],.input-group input[type=number],.input-group input[type=date]{font-size:12px}
+  .preset-chip,.interest-pill,.relation-card{font-size:10px}
+  .planner-summary-line strong{font-size:10px}
+  .results-header-banner>p{font-size:11px}
+  .journal-empty-copy{font-size:11px}
+  .modal-description{font-size:11px}
+}

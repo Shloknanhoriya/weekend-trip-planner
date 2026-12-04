@@ -1,0 +1,2 @@
+.budget-control-row{display:flex;align-items:center;gap:12px}.budget-control-row .budget-range{min-width:0;flex:1;margin:9px 0}.budget-control-row input[type=number]{width:135px;min-height:42px}
+@media(max-width:560px){.budget-control-row{align-items:stretch;flex-direction:column;gap:3px}.budget-control-row input[type=number]{width:100%}}

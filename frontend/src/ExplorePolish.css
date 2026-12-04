@@ -1,0 +1,48 @@
+/* Give the destination index room to breathe and keep its copy comfortably readable. */
+.explore-atlas-layout{grid-template-columns:minmax(0,1.16fr) minmax(365px,.84fr);gap:clamp(28px,4.5vw,62px)}
+.destination-card:nth-child(n){grid-template-columns:165px minmax(0,1fr)}
+.destination-card .card-image-box,.destination-card:nth-child(3n+1) .card-image-box{min-height:190px}
+.destination-card .card-content{padding:17px 18px}
+.destination-card .card-title{font-size:30px}
+.destination-card .state-subtitle{font-size:10px}
+.destination-card .card-desc{margin:10px 0;font-size:11px;line-height:1.7}
+.destination-card .dest-highlight-pill{display:none}
+.destination-card .act-chip{padding:4px 7px;font-size:9px}
+.destination-card .btn-view-details,.destination-card .btn-quick-plan{min-height:36px;padding:0 10px;font-size:9px}
+.explore-grid>.destination-card:first-child{grid-template-columns:minmax(195px,.78fr) minmax(0,1.22fr)}
+.explore-grid>.destination-card:first-child .card-image-box{min-height:255px}
+.explore-grid>.destination-card:first-child .card-content{padding:22px 24px}
+.explore-grid>.destination-card:first-child .card-title{font-size:42px}
+.explore-grid>.destination-card:first-child .card-desc{font-size:12px}
+.explore-grid>.destination-card:first-child .dest-highlight-pill{font-size:10px}
+.explore-grid>.destination-card:first-child .dest-highlight-pill{display:inline-block;max-width:42%}
+@media(max-width:1050px){
+  .explore-atlas-layout{grid-template-columns:minmax(0,1fr);gap:29px}
+  .destination-card:nth-child(n){grid-template-columns:185px minmax(0,1fr)}
+  .explore-grid>.destination-card:first-child{grid-template-columns:minmax(210px,.72fr) minmax(0,1.28fr)}
+}
+@media(max-width:760px){
+  .destination-card:nth-child(n){grid-template-columns:160px minmax(0,1fr)}
+  .destination-card .card-image-box,.destination-card:nth-child(3n+1) .card-image-box{min-height:185px}
+  .destination-card .card-title{font-size:27px}
+  .destination-card .card-desc{font-size:10px}
+  .destination-card .dest-highlight-pill{display:none}
+  .explore-grid>.destination-card:first-child{grid-template-columns:175px minmax(0,1fr)}
+  .explore-grid>.destination-card:first-child .card-image-box{min-height:225px}
+  .explore-grid>.destination-card:first-child .card-content{padding:17px}
+  .explore-grid>.destination-card:first-child .card-title{font-size:34px}
+  .explore-grid>.destination-card:first-child .card-desc{font-size:10px}
+}
+@media(max-width:560px){
+  .destination-card:nth-child(n){grid-template-columns:124px minmax(0,1fr)}
+  .destination-card .card-image-box,.destination-card:nth-child(3n+1) .card-image-box{min-height:180px}
+  .destination-card .card-content{padding:12px}
+  .destination-card .card-title{font-size:24px}
+  .destination-card .state-subtitle{font-size:9px}
+  .destination-card .card-desc{font-size:9px;line-height:1.6}
+  .destination-card .act-chip{font-size:8px}
+  .destination-card .btn-view-details,.destination-card .btn-quick-plan{min-height:32px;padding:0 7px;font-size:8px}
+  .explore-grid>.destination-card:first-child{grid-template-columns:130px minmax(0,1fr)}
+  .explore-grid>.destination-card:first-child .card-image-box{min-height:190px}
+  .explore-grid>.destination-card:first-child .card-title{font-size:27px}
+}

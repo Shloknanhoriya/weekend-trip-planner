@@ -1,0 +1,242 @@
+[
+  {
+    "id": "ORG001",
+    "name": "Delhi",
+    "state": "Delhi",
+    "latitude": 28.7041,
+    "longitude": 77.1025,
+    "aliases": ["new delhi", "ncr", "gurugram", "gurgaon", "noida", "faridabad", "ghaziabad"]
+  },
+  {
+    "id": "ORG002",
+    "name": "Chandigarh",
+    "state": "Chandigarh",
+    "latitude": 30.7333,
+    "longitude": 76.7794,
+    "aliases": ["chandigarh", "mohali", "panchkula", "zirakpur", "kharar"]
+  },
+  {
+    "id": "ORG003",
+    "name": "Jaipur",
+    "state": "Rajasthan",
+    "latitude": 26.9124,
+    "longitude": 75.7873,
+    "aliases": ["jaipur", "pink city"]
+  },
+  {
+    "id": "ORG004",
+    "name": "Lucknow",
+    "state": "Uttar Pradesh",
+    "latitude": 26.8467,
+    "longitude": 80.9462,
+    "aliases": ["lucknow", "lko"]
+  },
+  {
+    "id": "ORG005",
+    "name": "Dehradun",
+    "state": "Uttarakhand",
+    "latitude": 30.3165,
+    "longitude": 78.0322,
+    "aliases": ["dehradun", "ddn", "doon"]
+  },
+  {
+    "id": "ORG006",
+    "name": "Amritsar",
+    "state": "Punjab",
+    "latitude": 31.634,
+    "longitude": 74.8723,
+    "aliases": ["amritsar", "golden temple"]
+  },
+  {
+    "id": "ORG007",
+    "name": "Jalandhar",
+    "state": "Punjab",
+    "latitude": 31.326,
+    "longitude": 75.5762,
+    "aliases": ["jalandhar", "jullundur"]
+  },
+  {
+    "id": "ORG008",
+    "name": "Ludhiana",
+    "state": "Punjab",
+    "latitude": 30.901,
+    "longitude": 75.8573,
+    "aliases": ["ludhiana", " Ldh"]
+  },
+  {
+    "id": "ORG009",
+    "name": "Patiala",
+    "state": "Punjab",
+    "latitude": 30.3398,
+    "longitude": 76.3869,
+    "aliases": ["patiala"]
+  },
+  {
+    "id": "ORG010",
+    "name": "Shimla",
+    "state": "Himachal Pradesh",
+    "latitude": 31.1048,
+    "longitude": 77.1734,
+    "aliases": ["shimla", "simla"]
+  },
+  {
+    "id": "ORG011",
+    "name": "Ambala",
+    "state": "Haryana",
+    "latitude": 30.3752,
+    "longitude": 76.7821,
+    "aliases": ["ambala", "ambala cantt"]
+  },
+  {
+    "id": "ORG012",
+    "name": "Karnal",
+    "state": "Haryana",
+    "latitude": 29.6857,
+    "longitude": 76.9905,
+    "aliases": ["karnal"]
+  },
+  {
+    "id": "ORG013",
+    "name": "Rohtak",
+    "state": "Haryana",
+    "latitude": 28.8955,
+    "longitude": 76.6066,
+    "aliases": ["rohtak"]
+  },
+  {
+    "id": "ORG014",
+    "name": "Hisar",
+    "state": "Haryana",
+    "latitude": 29.1492,
+    "longitude": 75.7217,
+    "aliases": ["hisar"]
+  },
+  {
+    "id": "ORG015",
+    "name": "Meerut",
+    "state": "Uttar Pradesh",
+    "latitude": 28.9845,
+    "longitude": 77.7064,
+    "aliases": ["meerut"]
+  },
+  {
+    "id": "ORG016",
+    "name": "Bareilly",
+    "state": "Uttar Pradesh",
+    "latitude": 28.367,
+    "longitude": 79.4304,
+    "aliases": ["bareilly"]
+  },
+  {
+    "id": "ORG017",
+    "name": "Moradabad",
+    "state": "Uttar Pradesh",
+    "latitude": 28.8386,
+    "longitude": 78.7733,
+    "aliases": ["moradabad"]
+  },
+  {
+    "id": "ORG018",
+    "name": "Aligarh",
+    "state": "Uttar Pradesh",
+    "latitude": 27.8974,
+    "longitude": 78.088,
+    "aliases": ["aligarh"]
+  },
+  {
+    "id": "ORG019",
+    "name": "Agra",
+    "state": "Uttar Pradesh",
+    "latitude": 27.1767,
+    "longitude": 78.0081,
+    "aliases": ["agra", "taj mahal"]
+  },
+  {
+    "id": "ORG020",
+    "name": "Mathura",
+    "state": "Uttar Pradesh",
+    "latitude": 27.4924,
+    "longitude": 77.6737,
+    "aliases": ["mathura", "vrindavan"]
+  },
+  {
+    "id": "ORG021",
+    "name": "Haridwar",
+    "state": "Uttarakhand",
+    "latitude": 29.9457,
+    "longitude": 78.1642,
+    "aliases": ["haridwar", "hardwar"]
+  },
+  {
+    "id": "ORG022",
+    "name": "Rishikesh",
+    "state": "Uttarakhand",
+    "latitude": 30.0869,
+    "longitude": 78.2676,
+    "aliases": ["rishikesh", "h ऋषिकेश"]
+  },
+  {
+    "id": "ORG023",
+    "name": "Kota",
+    "state": "Rajasthan",
+    "latitude": 25.2138,
+    "longitude": 75.8648,
+    "aliases": ["kota"]
+  },
+  {
+    "id": "ORG024",
+    "name": "Udaipur",
+    "state": "Rajasthan",
+    "latitude": 24.5854,
+    "longitude": 73.7125,
+    "aliases": ["udaipur", "city of lakes"]
+  },
+  {
+    "id": "ORG025",
+    "name": "Jodhpur",
+    "state": "Rajasthan",
+    "latitude": 26.2389,
+    "longitude": 73.0243,
+    "aliases": ["jodhpur", "blue city"]
+  },
+  {
+    "id": "ORG026",
+    "name": "Bikaner",
+    "state": "Rajasthan",
+    "latitude": 28.0229,
+    "longitude": 73.3119,
+    "aliases": ["bikaner"]
+  },
+  {
+    "id": "ORG027",
+    "name": "Ajmer",
+    "state": "Rajasthan",
+    "latitude": 26.4499,
+    "longitude": 74.6399,
+    "aliases": ["ajmer", "pushkar"]
+  },
+  {
+    "id": "ORG028",
+    "name": "Bhopal",
+    "state": "Madhya Pradesh",
+    "latitude": 23.2599,
+    "longitude": 77.4126,
+    "aliases": ["bhopal"]
+  },
+  {
+    "id": "ORG029",
+    "name": "Indore",
+    "state": "Madhya Pradesh",
+    "latitude": 22.7196,
+    "longitude": 75.8577,
+    "aliases": ["indore"]
+  },
+  {
+    "id": "ORG030",
+    "name": "Gwalior",
+    "state": "Madhya Pradesh",
+    "latitude": 26.2183,
+    "longitude": 78.1828,
+    "aliases": ["gwalior"]
+  }
+]

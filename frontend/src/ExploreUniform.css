@@ -1,0 +1,41 @@
+/* A repeatable destination row: every result gets the same image, copy, and actions. */
+.explore-grid{display:flex;flex-direction:column;gap:12px}
+.explore-grid>.destination-card,.explore-grid>.destination-card:first-child{grid-column:auto;display:grid;grid-template-columns:minmax(190px,.76fr) minmax(0,1.24fr);align-items:stretch;height:330px;min-height:0;margin:0;border:1px solid #8999bd3a;background:#0a1429}
+.explore-grid>.destination-card .card-image-box,.explore-grid>.destination-card:nth-child(3n+1) .card-image-box{height:330px;min-height:0;overflow:hidden}
+.explore-grid>.destination-card .card-image-box img{width:100%;height:100%;object-fit:cover}
+.explore-grid>.destination-card .card-content,.explore-grid>.destination-card:first-child .card-content{height:330px;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;padding:22px 24px}
+.explore-grid>.destination-card .card-top-row{align-items:flex-start}
+.explore-grid>.destination-card .card-title{font-size:clamp(30px,3vw,39px);line-height:1.02}
+.explore-grid>.destination-card .state-subtitle{margin-top:7px;font-size:10px}
+.explore-grid>.destination-card .dest-highlight-pill{display:inline-flex;max-width:185px;font-size:9px;line-height:1.45}
+.explore-grid>.destination-card .card-desc{display:-webkit-box;overflow:hidden;min-height:58px;margin:13px 0 10px;-webkit-line-clamp:3;-webkit-box-orient:vertical;font-size:11px;line-height:1.7}
+.explore-grid>.destination-card .activities-tags{min-height:27px}
+.explore-grid>.destination-card .act-chip{padding:4px 7px;font-size:9px}
+.explore-grid>.destination-card .card-footer-actions{margin-top:12px;padding-top:12px}
+.explore-grid>.destination-card .btn-view-details,.explore-grid>.destination-card .btn-quick-plan{min-height:38px;padding:0 11px;font-size:9px}
+@media(max-width:1050px){
+  .explore-grid>.destination-card,.explore-grid>.destination-card:first-child{grid-template-columns:minmax(220px,.72fr) minmax(0,1.28fr)}
+  .explore-grid>.destination-card .card-content,.explore-grid>.destination-card:first-child .card-content{padding:20px}
+}
+@media(max-width:760px){
+  .explore-grid>.destination-card,.explore-grid>.destination-card:first-child{grid-template-columns:minmax(165px,.68fr) minmax(0,1.32fr);height:300px}
+  .explore-grid>.destination-card .card-image-box,.explore-grid>.destination-card:nth-child(3n+1) .card-image-box{height:300px}
+  .explore-grid>.destination-card .card-content,.explore-grid>.destination-card:first-child .card-content{height:300px;padding:16px}
+  .explore-grid>.destination-card .card-title{font-size:30px}
+  .explore-grid>.destination-card .card-desc{min-height:51px;font-size:10px}
+  .explore-grid>.destination-card .dest-highlight-pill{max-width:155px;font-size:8px}
+}
+@media(max-width:560px){
+  .explore-grid{gap:10px}
+  .explore-grid>.destination-card,.explore-grid>.destination-card:first-child{grid-template-columns:120px minmax(0,1fr);height:275px}
+  .explore-grid>.destination-card .card-image-box,.explore-grid>.destination-card:nth-child(3n+1) .card-image-box{height:275px}
+  .explore-grid>.destination-card .card-content,.explore-grid>.destination-card:first-child .card-content{height:275px;padding:13px}
+  .explore-grid>.destination-card .card-title{font-size:25px}
+  .explore-grid>.destination-card .state-subtitle{font-size:9px}
+  .explore-grid>.destination-card .dest-highlight-pill{display:none}
+  .explore-grid>.destination-card .card-desc{min-height:48px;margin:9px 0 7px;-webkit-line-clamp:3;font-size:9px;line-height:1.55}
+  .explore-grid>.destination-card .activities-tags{min-height:22px;gap:4px}
+  .explore-grid>.destination-card .act-chip{padding:3px 5px;font-size:8px}
+  .explore-grid>.destination-card .card-footer-actions{gap:6px;padding-top:8px}
+  .explore-grid>.destination-card .btn-view-details,.explore-grid>.destination-card .btn-quick-plan{min-height:32px;padding:0 7px;font-size:8px}
+}

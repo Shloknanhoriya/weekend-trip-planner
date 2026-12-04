@@ -1,29 +1,55 @@
+"""
+Destination Agent - Finds eligible destinations using expanded dataset and origin-specific travel estimates.
+"""
+
 import json
 from pathlib import Path
+from functools import lru_cache
+from app.utils.distance import filter_destinations_by_travel_time, calculate_travel_estimate
+
+
+@lru_cache(maxsize=1)
+def _load_destinations():
+    """Load expanded destinations from JSON file."""
+    path = Path(__file__).resolve().parents[2] / "data" / "destinations_expanded.json"
+    with open(path, "r") as f:
+        return json.load(f)
 
 
 def find_destinations(profile):
+    """
+    Find destinations matching user profile.
 
-    path = Path(__file__).resolve().parents[3] / "data" / "sample_destinations.json"
+    Args:
+        profile: User profile with starting_location, max_travel_hours, interests, etc.
 
-    with open(path, "r") as f:
-        destinations = json.load(f)
+    Returns:
+        List of destinations with travel estimates and interest match
+    """
+    destinations = _load_destinations()
 
-    result = []
+    # Filter by travel time from user's origin
+    origin = profile["starting_location"]
+    max_hours = profile["max_travel_hours"]
 
-    for d in destinations:
+    interests = set(profile.get("interests", []))
+    candidates = []
+    for dest in destinations:
+        interest_match = len(interests.intersection(dest.get("activities", [])))
+        if interest_match:
+            candidates.append({**dest, "interest_match": interest_match})
+    return filter_destinations_by_travel_time(candidates, origin, max_hours, profile=profile)
 
-        if d["travel_hours"] > profile["max_travel_hours"]:
-            continue
 
-        match = 0
+def get_all_destinations():
+    """Get all destinations (for admin/debug)."""
+    return _load_destinations()
 
-        for interest in profile["interests"]:
-            if interest in d["activities"]:
-                match += 1
 
-        if match > 0:
-            d["interest_match"] = match
-            result.append(d)
-
-    return result
+def get_destination_by_id(dest_id: str):
+    """Get a specific destination by ID."""
+    destinations = _load_destinations()
+    for dest in destinations:
+        if dest["id"] == dest_id:
+            return dest
+    return None

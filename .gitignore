@@ -29,3 +29,25 @@ frontend/dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local backups and experimental files
+/venv_311/
+/backend_checkpoint_phase2/
+/frontend_checkpoint_phase2/
+/backup_working_*/
+/backend/models_backup/
+/backend/models_new/
+.pytest_cache/
+.ipynb_checkpoints/
+.env.*
+!.env.example
+
+# Experimental ML models
+/backend/models/random_forest.joblib
+/backend/models/linear_regression.joblib
+/backend/models/hist_gradient_boosting.joblib
+
+# Generated ML training datasets
+/backend/data/ml_training/
+/backend/data/ml_training_new/
+/backend/data/cache/

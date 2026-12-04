@@ -1,32 +1,9 @@
-def calculate_cost(destination, profile):
+"""
+Cost calculation utilities for trip budget estimation.
+Imports the main calculate_cost function from distance.py to avoid duplication.
+"""
 
-    people = profile["people"]
-    days = profile["days"]
+from app.utils.distance import calculate_cost
 
-    # Synthetic cost assumptions
-    transport = destination["travel_hours"] * 150 * people
-    hotel = 1200 * people * max(1, days - 1)
-    food = 500 * people * days
-    activities = len(destination["activities"]) * 300 * people
-
-    total = transport + hotel + food + activities
-
-    budget = profile["budget"]
-
-    if total <= budget:
-        status = "within_budget"
-        difference = budget - total
-    else:
-        status = "over_budget"
-        difference = total - budget
-
-    return {
-        "transport": transport,
-        "hotel": hotel,
-        "food": food,
-        "activities": activities,
-        "total": total,
-        "budget": budget,
-        "status": status,
-        "difference": difference
-    }
+# Re-export for backward compatibility
+__all__ = ["calculate_cost"]

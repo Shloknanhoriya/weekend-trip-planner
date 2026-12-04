@@ -1,0 +1,191 @@
+.route-map-container {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f5f5f5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.route-map-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 300px;
+  color: #999;
+  text-align: center;
+  padding: 20px;
+}
+
+.route-map-placeholder p {
+  margin-top: 12px;
+  font-size: 0.9rem;
+}
+
+.leaflet-container {
+  font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  border-radius: 12px;
+}
+
+.custom-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  border: 3px solid;
+}
+
+.origin-marker {
+  border-color: #e74c3c;
+}
+
+.dest-marker {
+  border-color: #27ae60;
+}
+
+.marker-popup {
+  padding: 8px 4px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.marker-popup strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+}
+
+.marker-popup span {
+  color: #666;
+  font-size: 0.75rem;
+}
+
+.map-attribution {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  color: #666;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.route-info-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #fafafa;
+  border-top: 1px solid #eee;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.badge.road-network {
+  background: #e8f4fd;
+  color: #2980b9;
+}
+
+.badge.estimated-fallback {
+  background: #fef3e2;
+  color: #e67e22;
+}
+
+.distance-info {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+/* Leaflet polyline styles */
+.leaflet-interactive {
+  transition: opacity 0.2s;
+}
+
+.leaflet-interactive:hover {
+  opacity: 1 !important;
+}
+
+/* Override Leaflet default attribution position */
+.leaflet-control-attribution {
+  font-size: 0.65rem !important;
+}
+
+/* Popup styles */
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.leaflet-popup-content {
+  margin: 8px 12px;
+  line-height: 1.4;
+}
+
+.leaflet-popup-tip {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .route-map-container {
+    background: #2d2d2d;
+  }
+
+  .map-attribution {
+    background: rgba(45, 45, 45, 0.95);
+    color: #aaa;
+  }
+
+  .route-info-badge {
+    background: #1e1e1e;
+    border-top: 1px solid #333;
+  }
+
+  .badge.road-network {
+    background: #1a3a5c;
+    color: #7fc8ff;
+  }
+
+  .badge.estimated-fallback {
+    background: #3d2a14;
+    color: #f5b041;
+  }
+
+  .distance-info {
+    color: #aaa;
+  }
+
+  .custom-marker {
+    background: #333;
+  }
+
+  .leaflet-popup-content-wrapper {
+    background: #2d2d2d;
+    color: #ddd;
+  }
+
+  .leaflet-control-attribution {
+    background: rgba(45, 45, 45, 0.9) !important;
+    color: #aaa !important;
+  }
+}

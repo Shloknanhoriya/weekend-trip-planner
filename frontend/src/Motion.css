@@ -1,0 +1,3 @@
+.scene-motion-toggle{position:absolute;z-index:4;right:max(var(--page-gutter),calc((100vw - 1320px)/2));bottom:148px;display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #a9b9d852;color:#d7e2f7;background:#071127bd;font-size:8px;font-weight:800;letter-spacing:.06em;cursor:pointer;transition:border-color .18s,color .18s,background .18s}.scene-motion-toggle svg{color:var(--cyan)}.scene-motion-toggle:hover{border-color:var(--cyan);color:white;background:#10203a}
+@media(max-width:760px){.scene-motion-toggle{right:var(--page-gutter);bottom:108px}}
+@media(max-width:560px){.scene-motion-toggle{right:20px;bottom:105px;padding:7px 8px;font-size:7px}}

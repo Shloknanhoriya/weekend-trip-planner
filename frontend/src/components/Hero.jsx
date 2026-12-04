@@ -1,122 +1,74 @@
-import { Sparkles, MapPin, Compass, ShieldCheck, Sun, DollarSign, ArrowRight } from "lucide-react";
-import "./Hero.css";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { ArrowDownRight, ArrowRight, LocateFixed, Pause, Play } from "lucide-react";
+import { destinationImages, fallbackDestinationImage } from "../data/destinationImages";
 
-const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80";
+const TravelScene = lazy(() => import("./TravelScene.jsx"));
+const WAYPOINTS = [
+  { name: "Dharamshala", region: "Kangra Valley", coordinate: "32.22° N / 76.32° E" },
+  { name: "Manali", region: "Beas Valley", coordinate: "32.24° N / 77.19° E" },
+  { name: "Rishikesh", region: "Upper Ganges", coordinate: "30.09° N / 78.27° E" },
+];
 
-function Hero({ onStartPlanning, onExplore }) {
-  const featuredHighlights = [
-    {
-      title: "Dharamshala",
-      state: "Himachal Pradesh",
-      tag: "Popular Choice",
-      rating: "4.5 ⭐",
-      img: "https://images.unsplash.com/photo-1597074866923-dc0589150358?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      title: "Manali",
-      state: "Himachal Pradesh",
-      tag: "Top Rated",
-      rating: "4.6 ⭐",
-      img: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=600&q=80"
-    },
-    {
-      title: "Rishikesh",
-      state: "Uttarakhand",
-      tag: "Adventure Hub",
-      rating: "4.4 ⭐",
-      img: "https://images.unsplash.com/photo-1596895111956-bf1cf0599ce5?auto=format&fit=crop&w=600&q=80"
+export default function Hero({ onStartPlanning, onExplore }) {
+  const sceneFrame = useRef(null);
+  const [loadScene, setLoadScene] = useState(false);
+  const [activeWaypoint, setActiveWaypoint] = useState(1);
+  const [motionPaused, setMotionPaused] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  useEffect(() => {
+    const frame = sceneFrame.current;
+    if (!frame) return undefined;
+    if (!("IntersectionObserver" in window)) {
+      const frameId = window.requestAnimationFrame(() => setLoadScene(true));
+      return () => window.cancelAnimationFrame(frameId);
     }
-  ];
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setLoadScene(true);
+      observer.disconnect();
+    }, { rootMargin: "160px" });
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, []);
 
+  const waypoint = WAYPOINTS[activeWaypoint];
   return (
-    <div className="hero-section">
-      <div className="hero-content">
-        <div className="hero-badge animate-fade-in">
-          <Sparkles size={14} className="badge-sparkle" aria-hidden="true" />
-          <span>Smart Weekend Itinerary Engine</span>
+    <section className="home-hero" aria-labelledby="home-title">
+      <div className="hero-atmosphere" aria-hidden="true" />
+      <div className="hero-gridline hero-gridline-vertical" aria-hidden="true" />
+      <div className="hero-gridline hero-gridline-horizontal" aria-hidden="true" />
+      <div className="home-hero-image" ref={sceneFrame}>
+        <img className="home-hero-fallback" src={destinationImages.Manali} alt="" width="1600" height="1000" fetchPriority="high" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = fallbackDestinationImage; }} />
+        {loadScene && <Suspense fallback={null}><TravelScene selectedIndex={activeWaypoint} onSelect={setActiveWaypoint} paused={motionPaused} /></Suspense>}
+      </div>
+      <div className="hero-copy-wrap">
+        <p className="hero-kicker"><span className="live-indicator" /> WeekendEscapes <span className="kicker-divider">/</span> Field notes for the nearby unknown</p>
+        <h1 id="home-title"><span>Leave the</span><span>known <i>behind.</i></span></h1>
+        <p className="home-hero-description">A few days can take you somewhere else entirely. Find a route into the mountains, with the time, weather, and cost already figured out.</p>
+        <div className="home-hero-actions">
+          <button className="btn-primary" onClick={onStartPlanning}>Build your escape <ArrowRight size={16} aria-hidden="true" /></button>
+          <button className="hero-text-action" onClick={onExplore}>Explore the atlas <ArrowDownRight size={17} aria-hidden="true" /></button>
         </div>
-
-        <h1 className="hero-headline animate-fade-in">
-          Plan Your Perfect Weekend Trip <span className="highlight-text">Easily.</span>
-        </h1>
-
-        <p className="hero-description animate-fade-in">
-          Discover handpicked mountain & adventure getaways tailored to your budget, travel duration, group size, and live weather forecasts.
-        </p>
-
-        {/* CTA Group */}
-        <div className="hero-actions animate-fade-in">
-          <button className="btn-hero-primary" onClick={onStartPlanning} aria-label="Plan My Trip Now">
-            <Compass size={18} aria-hidden="true" />
-            <span>Plan My Trip Now</span>
-            <ArrowRight size={16} aria-hidden="true" />
-          </button>
-
-          <button className="btn-hero-secondary" onClick={onExplore} aria-label="Explore Destinations">
-            <MapPin size={18} aria-hidden="true" />
-            <span>Explore Destinations</span>
-          </button>
-        </div>
-
-        {/* Value Props */}
-        <div className="hero-features-strip">
-          <div className="feature-pill">
-            <ShieldCheck size={16} className="feature-icon" aria-hidden="true" />
-            <span>Instant Budget Match</span>
-          </div>
-          <div className="feature-pill">
-            <Sun size={16} className="feature-icon" aria-hidden="true" />
-            <span>Live Weather Alerts</span>
-          </div>
-          <div className="feature-pill">
-            <DollarSign size={16} className="feature-icon" aria-hidden="true" />
-            <span>Itemized Travel Breakdown</span>
-          </div>
+        <div className="hero-annotation" aria-live="polite">
+          <LocateFixed size={15} aria-hidden="true" />
+          <div><span>Selected waypoint / {String(activeWaypoint + 1).padStart(2, "0")}</span><strong>{waypoint.name} · {waypoint.region}</strong><small>{waypoint.coordinate}</small></div>
         </div>
       </div>
-
-      {/* Featured Destinations Row */}
-      <div className="hero-cards-grid animate-fade-in">
-        <div className="grid-header">
-          <h3>Featured Getaways</h3>
-          <button className="link-see-all" onClick={onExplore} aria-label="View all destinations">
-            View All →
+      <div className="hero-side-label" aria-hidden="true"><span>32° 14′ N</span><span>01 — 03</span><span>HIMALAYAN ROUTE</span></div>
+      <div className="hero-waypoints" role="group" aria-label="Choose a route waypoint">
+        <span className="waypoints-label">Trace a route</span>
+        <div className="waypoint-track" aria-hidden="true"><span style={{ "--route-progress": (activeWaypoint * 50) + "%" }} /></div>
+        {WAYPOINTS.map((point, index) => (
+          <button key={point.name} className={`waypoint-button ${index === activeWaypoint ? "active" : ""}`} onClick={() => setActiveWaypoint(index)} aria-pressed={index === activeWaypoint} aria-label={`Select ${point.name} waypoint`}>
+            <span className="waypoint-dot" /><span>{point.name}</span>
           </button>
-        </div>
-
-        <div className="cards-row">
-          {featuredHighlights.map((dest) => (
-            <button
-              key={dest.title}
-              className="hero-card"
-              onClick={onExplore}
-              aria-label={`Explore ${dest.title}, ${dest.state}`}
-            >
-              <div className="hero-card-img-wrapper">
-                <img
-                  src={dest.img}
-                  alt={`Scenery of ${dest.title}`}
-                  loading="lazy"
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src = FALLBACK_IMAGE;
-                  }}
-                />
-                <span className="card-badge">{dest.tag}</span>
-              </div>
-              <div className="hero-card-info">
-                <h4>{dest.title}</h4>
-                <div className="hero-card-meta">
-                  <span>📍 {dest.state}</span>
-                  <span className="rating-pill">{dest.rating}</span>
-                </div>
-              </div>
-            </button>
-          ))}
-        </div>
+        ))}
       </div>
-    </div>
+      <div className="hero-scroll-cue"><span>Scroll to explore</span><i /></div>
+      <button className="scene-motion-toggle" onClick={() => setMotionPaused((paused) => !paused)} aria-pressed={motionPaused} aria-label={motionPaused ? "Resume landscape motion" : "Pause landscape motion"}>
+        {motionPaused ? <Play size={13} aria-hidden="true" /> : <Pause size={13} aria-hidden="true" />}
+        <span>{motionPaused ? "Resume motion" : "Pause motion"}</span>
+      </button>
+    </section>
   );
 }
-
-export default Hero;

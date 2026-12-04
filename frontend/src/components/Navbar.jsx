@@ -1,14 +1,13 @@
 import { useState } from "react";
-import { Compass, MapPin, Calendar, Heart, User, Menu, X, Sparkles } from "lucide-react";
-import "./Navbar.css";
+import { Compass, MapPin, Calendar, Heart, User, Menu, X, LogOut } from "lucide-react";
 
-function Navbar({ activeTab, setActiveTab, onOpenAuth }) {
+function Navbar({ activeTab, setActiveTab, onOpenAuth, user, onSignOut }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
     { id: "home", label: "Home", icon: Compass },
     { id: "explore", label: "Explore", icon: MapPin },
-    { id: "planner", label: "Trip Planner", icon: Calendar },
+    { id: "planner", label: "Planner", icon: Calendar },
     { id: "saved", label: "My Trips", icon: Heart },
   ];
 
@@ -33,7 +32,7 @@ function Navbar({ activeTab, setActiveTab, onOpenAuth }) {
           </div>
           <div className="brand-text">
             <span className="brand-title">Weekend<span className="text-accent">Escapes</span></span>
-            <span className="brand-subtitle">Smart Trip Planner</span>
+            <span className="brand-subtitle">The Himalayan field guide</span>
           </div>
         </button>
 
@@ -48,6 +47,8 @@ function Navbar({ activeTab, setActiveTab, onOpenAuth }) {
                 className={`nav-link ${isActive ? "active" : ""}`}
                 onClick={() => handleNavClick(item.id)}
                 aria-current={isActive ? "page" : undefined}
+                disabled={item.disabled}
+                aria-disabled={item.disabled || undefined}
               >
                 <Icon className="nav-icon" size={17} aria-hidden="true" />
                 <span>{item.label}</span>
@@ -58,22 +59,14 @@ function Navbar({ activeTab, setActiveTab, onOpenAuth }) {
 
         {/* Right Actions */}
         <div className="navbar-actions">
-          <button 
-            className="btn-plan-now"
-            onClick={() => handleNavClick("planner")}
-            aria-label="Start Planning a Trip"
-          >
-            <Sparkles size={15} aria-hidden="true" />
-            <span>Plan Trip</span>
-          </button>
-
-          <button 
+          <button
             className="btn-user-auth"
-            onClick={onOpenAuth}
-            aria-label="Sign In or Account"
+            onClick={user ? onSignOut : onOpenAuth}
+            aria-label={user ? `Sign out ${user.name}` : "Sign in"}
+            title={user ? `Signed in as ${user.email}` : undefined}
           >
-            <User size={17} aria-hidden="true" />
-            <span className="auth-label">Sign In</span>
+            {user ? <LogOut size={16} aria-hidden="true" /> : <User size={17} aria-hidden="true" />}
+            <span className="auth-label">{user ? "Sign out" : "Sign in"}</span>
           </button>
 
           {/* Mobile Menu Toggle */}
@@ -100,6 +93,8 @@ function Navbar({ activeTab, setActiveTab, onOpenAuth }) {
                 className={`mobile-nav-link ${isActive ? "active" : ""}`}
                 onClick={() => handleNavClick(item.id)}
                 aria-current={isActive ? "page" : undefined}
+                disabled={item.disabled}
+                aria-disabled={item.disabled || undefined}
               >
                 <Icon size={18} aria-hidden="true" />
                 <span>{item.label}</span>
@@ -109,15 +104,16 @@ function Navbar({ activeTab, setActiveTab, onOpenAuth }) {
 
           <div className="mobile-drawer-divider" />
 
-          <button 
+          <button
             className="mobile-auth-btn"
             onClick={() => {
-              onOpenAuth();
+              if (user) onSignOut();
+              else onOpenAuth();
               setMobileMenuOpen(false);
             }}
           >
-            <User size={18} aria-hidden="true" />
-            <span>Sign In / Register</span>
+            {user ? <LogOut size={18} aria-hidden="true" /> : <User size={18} aria-hidden="true" />}
+            <span>{user ? "Sign out" : "Sign in / Register"}</span>
           </button>
         </nav>
       )}
