@@ -3,6 +3,7 @@ import "./ResultsIntegration.css";
 import { useState } from "react";
 import { Sparkles, MapPin, Star, Clock, CloudSun, AlertTriangle, Calendar, BookmarkCheck, Check, Share2, ArrowRight, CarFront, Hotel, Utensils, Ticket, CircleCheck } from "lucide-react";
 import { destinationImages, fallbackDestinationImage } from "../data/destinationImages";
+<<<<<<< HEAD
 
 const money = (amount) => Number.isFinite(amount) ? `₹${amount.toLocaleString("en-IN")}` : "—";
 const humanize = (value) => String(value || "").replaceAll("_", " ");
@@ -12,6 +13,8 @@ const duration = (minutes) => {
   return [Math.floor(total / 60) ? `${Math.floor(total / 60)}h` : "", total % 60 || !total ? `${total % 60}m` : ""].filter(Boolean).join(" ");
 };
 const blockLabels = { outbound: "Outbound travel", return: "Return travel", meal: "Meal", rest: "Rest", local_travel: "Local transfer", activity: "Activity" };
+=======
+>>>>>>> origin/main
 
 function TripResults({ result, onSaveTrip, savedTripIds = [] }) {
   const [copied, setCopied] = useState(false);
@@ -19,6 +22,7 @@ function TripResults({ result, onSaveTrip, savedTripIds = [] }) {
 
   if (!result) return null;
 
+<<<<<<< HEAD
   const destinations = Array.isArray(result.destinations) ? result.destinations : [];
   const traces = result.agent_traces?.traces ?? result.traces?.traces ?? [];
   const feasible = result.feasibility?.status !== "infeasible";
@@ -27,6 +31,10 @@ function TripResults({ result, onSaveTrip, savedTripIds = [] }) {
 
   const handleShare = async () => {
     const destination = destinations.find((d) => d.id === plannedId)?.name || destinations[0]?.name || "a weekend getaway";
+=======
+  const handleShare = async () => {
+    const destination = result.destinations?.[0]?.name || "a weekend getaway";
+>>>>>>> origin/main
     const message = `My WeekendEscapes plan: ${destination}${result.profile?.days ? ` for ${result.profile.days} days` : ""}${result.profile?.starting_location ? `, starting from ${result.profile.starting_location}` : ""}.`;
     try {
       if (navigator.share) {
@@ -74,7 +82,11 @@ function TripResults({ result, onSaveTrip, savedTripIds = [] }) {
             {copied ? <Check size={17} aria-hidden="true" /> : <Share2 size={17} aria-hidden="true" />}
             <span>{copied ? "Details copied" : "Share plan"}</span>
           </button>
+<<<<<<< HEAD
         </div>}
+=======
+        </div>
+>>>>>>> origin/main
         {shareNotice && <p className="share-notice" role="status">{shareNotice}</p>}
       </div>
 
@@ -85,6 +97,7 @@ function TripResults({ result, onSaveTrip, savedTripIds = [] }) {
           : "No schedule fits the current trip constraints."}</p>
       </div>}
       {/* Destination Grid */}
+<<<<<<< HEAD
       {destinations.length ? <div className="results-section">
         <h3 className="section-title"><MapPin size={20} aria-hidden="true" /> Top recommended matches</h3>
 
@@ -100,6 +113,14 @@ function TripResults({ result, onSaveTrip, savedTripIds = [] }) {
             const isSelected = feasible && plannedId != null && d.id === plannedId;
             const origin = [result.profile?.origin_latitude, result.profile?.origin_longitude];
             const endpoint = [d.latitude, d.longitude];
+=======
+      {result.destinations?.length ? <div className="results-section">
+        <h3 className="section-title"><MapPin size={20} aria-hidden="true" /> Top recommended matches</h3>
+
+        <div className="recommendations-grid">
+          {result.destinations?.map((d, index) => {
+            const imgUrl = destinationImages[d.name] || fallbackDestinationImage;
+>>>>>>> origin/main
             const isWithinBudget = d.cost?.status === "within_budget";
 
             return (
@@ -158,7 +179,11 @@ function TripResults({ result, onSaveTrip, savedTripIds = [] }) {
                           <h4 className="total-cost-val">₹{d.cost.total?.toLocaleString()}</h4>
                         </div>
                         <span className={`budget-status-pill ${isWithinBudget ? "status-good" : "status-over"}`}>
+<<<<<<< HEAD
                           {isWithinBudget ? <><CircleCheck size={14} aria-hidden="true" /> {money(d.cost.difference)} left in budget</> : <>{money(d.cost.difference)} over budget</>}
+=======
+                          {isWithinBudget ? <><CircleCheck size={14} aria-hidden="true" /> ₹{d.cost.difference?.toLocaleString()} within budget</> : <>₹{d.cost.difference?.toLocaleString()} over budget</>}
+>>>>>>> origin/main
                         </span>
                       </div>
 
@@ -209,6 +234,7 @@ function TripResults({ result, onSaveTrip, savedTripIds = [] }) {
                 <div className="day-number-badge">Day {day.day}</div>
                 <div className="day-info-box">
                   <h4><MapPin size={16} aria-hidden="true" /> {day.destination}</h4>
+<<<<<<< HEAD
                   {day.date && <p className="result-detail">{day.date} · {day.weather_condition && day.weather_condition !== "unknown" ? humanize(day.weather_condition) : "Forecast unavailable"}</p>}
                   {day.weather && <p className="result-detail">
                     {Number.isFinite(day.weather.temperature_max) && <>High {day.weather.temperature_max}°C · </>}
@@ -218,6 +244,11 @@ function TripResults({ result, onSaveTrip, savedTripIds = [] }) {
                     {(day.timeline ?? day.activities ?? []).map((item, i) => {
                       const block = typeof item === "string" ? { name: humanize(item) } : item;
                       return <div key={i} className="day-act-chip">
+=======
+                  <div className="day-activities-list">
+                    {day.activities?.map((act, i) => (
+                      <div key={i} className="day-act-chip">
+>>>>>>> origin/main
                         <ArrowRight size={14} className="act-arrow" aria-hidden="true" />
                         {block.start_time && <strong>{block.start_time}–{block.end_time}</strong>}
                         <span>{block.name ?? blockLabels[block.kind]}</span>
