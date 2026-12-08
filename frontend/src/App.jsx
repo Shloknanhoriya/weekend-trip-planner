@@ -29,74 +29,8 @@ function App() {
   const [activeTab, setActiveTab] = useState("home");
   const [selectedDestination, setSelectedDestination] = useState(null);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
-<<<<<<< HEAD
   const [deletedTrip, setDeletedTrip] = useState(null);
   const undoTimer = useRef(null);
-=======
-  const [authUser, setAuthUser] = useState(null);
-  const [sessionExpiresAt, setSessionExpiresAt] = useState(null);
-  const [authNotice, setAuthNotice] = useState("");
-  const [deletedTrip, setDeletedTrip] = useState(null);
-  const undoTimer = useRef(null);
-
-  useEffect(() => {
-    let mounted = true;
-    fetch(`${API_BASE}/auth/me`, { credentials: "include" })
-      .then(async (response) => {
-        if (!response.ok) return;
-        const session = await response.json();
-        if (mounted) {
-          setAuthUser(session.user);
-          setSessionExpiresAt(session.expires_at);
-        }
-      })
-      .catch(() => {})
-      .finally(() => {
-        if (mounted) setAuthNotice("");
-      });
-    return () => { mounted = false; };
-  }, []);
-
-  useEffect(() => {
-    if (!sessionExpiresAt) return undefined;
-    let timeoutId;
-    const expireSession = () => {
-      setAuthUser(null);
-      setSessionExpiresAt(null);
-      setAuthNotice("Your session expired. Please sign in again.");
-    };
-    const checkExpiry = () => {
-      window.clearTimeout(timeoutId);
-      const remaining = Date.parse(sessionExpiresAt) - Date.now();
-      if (remaining <= 0) expireSession();
-      else timeoutId = window.setTimeout(expireSession, remaining);
-    };
-    checkExpiry();
-    document.addEventListener("visibilitychange", checkExpiry);
-    return () => {
-      window.clearTimeout(timeoutId);
-      document.removeEventListener("visibilitychange", checkExpiry);
-    };
-  }, [sessionExpiresAt]);
-
-  const handleAuthSuccess = (user, expiresAt) => {
-    setAuthUser(user);
-    setSessionExpiresAt(expiresAt);
-    setAuthNotice("");
-  };
-
-  const handleSignOut = async () => {
-    try {
-      const response = await fetch(`${API_BASE}/auth/logout`, { method: "POST", credentials: "include" });
-      if (!response.ok) throw new Error("The account service could not sign out.");
-      setAuthUser(null);
-      setSessionExpiresAt(null);
-      setAuthNotice("You have signed out.");
-    } catch {
-      setAuthNotice("Could not sign out. Check that the account service is running and try again.");
-    }
-  };
->>>>>>> origin/main
 
   // Form state — exactly matching backend TripRequest schema. No changes here.
   const [form, setForm] = useState(() => ({
@@ -247,13 +181,7 @@ function App() {
         activeTab={activeTab}
         setActiveTab={navigateTo}
         onOpenAuth={() => setIsAuthOpen(true)}
-        user={authUser}
-        onSignOut={handleSignOut}
       />
-<<<<<<< HEAD
-=======
-      {authNotice && <div className="auth-session-notice" role="status">{authNotice}</div>}
->>>>>>> origin/main
       {deletedTrip && <div className="undo-notice" role="status"><span>Trip removed from saved trips.</span><button onClick={handleUndoDelete}>Undo</button><button className="undo-dismiss" aria-label="Dismiss undo message" onClick={() => setDeletedTrip(null)}>×</button></div>}
 
       {/* ── Main View ── */}
@@ -355,7 +283,6 @@ function App() {
       <AuthModal
         isOpen={isAuthOpen}
         onClose={() => setIsAuthOpen(false)}
-        onAuthSuccess={handleAuthSuccess}
       />
 
       {/* ── Footer ── */}

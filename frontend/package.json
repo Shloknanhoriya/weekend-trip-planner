@@ -13,13 +13,9 @@
     "lucide-react": "^1.52.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-<<<<<<< HEAD
     "three": "^0.187.0",
     "leaflet": "^1.9.4",
     "react-leaflet": "^5.0.0"
-=======
-    "three": "^0.187.0"
->>>>>>> origin/main
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
